@@ -296,89 +296,83 @@ def get_models():
 if page == "🏠 Home":
     st.markdown("""
     <div class="hero-section">
-        <h1>🔬 Melanoma Detection Using Deep Feature Fusion &amp; Soft Voting Ensemble</h1>
+        <h1>🔬 Melanoma Detection Using Deep Feature Fusion and Soft Voting Ensemble</h1>
         <p>
-            An end-to-end medical AI diagnostic system implementing the <strong>TriFuse-SV</strong> research framework.
-            By fusing complementary deep representations from three distinct convolutional neural network backbones
-            (<em>EfficientNetB0</em>, <em>ResNet50</em>, and <em>VGG16</em>) and classifying through a calibrated
-            <strong>Soft Voting Ensemble</strong> (Random Forest, XGBoost, and Logistic Regression),
-            TriFuse-SV achieves robust and reliable detection of malignant melanoma from dermoscopic images.
+            <strong>TriFuse-SV</strong> is a deep feature fusion and ensemble-based approach for classifying
+            dermoscopic skin lesion images into <strong>Benign</strong> and <strong>Malignant</strong> categories.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-    # Highlights Row
+    # Highlights Row (TriFuse-SV only)
     col1, col2, col3, col4 = st.columns(4)
     with col1:
         st.markdown("""<div class="metric-card">
-            <h3>CNN Backbones</h3>
+            <h3>Feature Extractors</h3>
             <div class="value">3</div>
             <div class="sub">EfficientNetB0 · ResNet50 · VGG16</div>
         </div>""", unsafe_allow_html=True)
     with col2:
         st.markdown("""<div class="metric-card">
-            <h3>Soft Voting Classifiers</h3>
-            <div class="value">3</div>
-            <div class="sub">Random Forest · XGBoost · LogReg</div>
+            <h3>PCA Reduction</h3>
+            <div class="value">256</div>
+            <div class="sub">3840-d Fused → 256-d</div>
         </div>""", unsafe_allow_html=True)
     with col3:
         st.markdown("""<div class="metric-card">
-            <h3>TriFuse-SV Accuracy</h3>
-            <div class="value" style="color:#0284c7;">92.40%</div>
-            <div class="sub">924 / 1,000 Correct (Test Set)</div>
+            <h3>Soft Voting Ensemble</h3>
+            <div class="value">3</div>
+            <div class="sub">Random Forest · XGBoost · LogReg</div>
         </div>""", unsafe_allow_html=True)
     with col4:
         st.markdown("""<div class="metric-card">
-            <h3>EfficientNetB0 + TTA</h3>
-            <div class="value" style="color:#10b981;">93.00%</div>
-            <div class="sub">930 / 1,000 Correct (Test Set)</div>
+            <h3>TriFuse-SV Accuracy</h3>
+            <div class="value" style="color:#0284c7;">92.40%</div>
+            <div class="sub">1,000-Image Test Set</div>
         </div>""", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # Two configurations
-    st.markdown('<div class="section-header">Supported Detection Configurations</div>', unsafe_allow_html=True)
-
-    c1, c2 = st.columns(2)
-    with c1:
-        st.markdown("""<div class="metric-card" style="text-align:left; padding:28px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-                <span class="pill" style="background:#e0f2fe; color:#0369a1;">Configuration 1</span>
-                <span style="font-weight:700; color:#0284c7; font-size:1.1rem;">92.40% Accuracy</span>
-            </div>
-            <h3 style="color:#0f2b46; font-size:1.25rem; font-weight:700; margin:0 0 10px 0; text-transform:none;">
-                TriFuse-SV Feature Fusion Ensemble
-            </h3>
-            <p style="color:#475569; font-size:0.9rem; line-height:1.6; margin-bottom:14px;">
-                The primary proposed architecture. Concatenates high-level feature representations from three frozen/fine-tuned CNN backbones, applies feature standardization and PCA dimensionality reduction, and yields equal-weight soft voting predictions.
-            </p>
-            <ul style="color:#334155; font-size:0.88rem; line-height:1.8; margin:0; padding-left:18px;">
-                <li><strong>Tri-backbone Extraction:</strong> EfficientNetB0 (1280), ResNet50 (2048), VGG16 (25088)</li>
-                <li><strong>Fusion & Reduction:</strong> Scaler normalization + PCA (256 components)</li>
-                <li><strong>Soft Voting Classifiers:</strong> Random Forest + XGBoost + Logistic Regression</li>
-                <li><strong>Decision Rule:</strong> Threshold &tau; = 0.50 on malignant probability</li>
-            </ul>
+    # Three Feature Extractors
+    st.markdown('<div class="section-header">Three CNN Feature Extractors</div>', unsafe_allow_html=True)
+    f1, f2, f3 = st.columns(3)
+    with f1:
+        st.markdown("""<div class="metric-card">
+            <h3>Backbone 1</h3>
+            <div class="value" style="font-size:1.35rem;">EfficientNetB0</div>
+            <div class="sub"><strong>1280 features</strong></div>
+        </div>""", unsafe_allow_html=True)
+    with f2:
+        st.markdown("""<div class="metric-card">
+            <h3>Backbone 2</h3>
+            <div class="value" style="font-size:1.35rem;">ResNet50</div>
+            <div class="sub"><strong>2048 features</strong></div>
+        </div>""", unsafe_allow_html=True)
+    with f3:
+        st.markdown("""<div class="metric-card">
+            <h3>Backbone 3</h3>
+            <div class="value" style="font-size:1.35rem;">VGG16</div>
+            <div class="sub"><strong>512 features</strong></div>
         </div>""", unsafe_allow_html=True)
 
-    with c2:
-        st.markdown("""<div class="metric-card" style="text-align:left; padding:28px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-                <span class="pill" style="background:#dcfce7; color:#15803d;">Configuration 2</span>
-                <span style="font-weight:700; color:#10b981; font-size:1.1rem;">93.00% Accuracy</span>
-            </div>
-            <h3 style="color:#0f2b46; font-size:1.25rem; font-weight:700; margin:0 0 10px 0; text-transform:none;">
-                EfficientNetB0 with Test-Time Augmentation
-            </h3>
-            <p style="color:#475569; font-size:0.9rem; line-height:1.6; margin-bottom:14px;">
-                The secondary evaluated benchmark. Uses the fine-tuned EfficientNetB0 classification model with 4 geometric test-time transformations to assess invariant decision boundaries and reduce prediction variance.
-            </p>
-            <ul style="color:#334155; font-size:0.88rem; line-height:1.8; margin:0; padding-left:18px;">
-                <li><strong>Fine-tuned Backbone:</strong> EfficientNetB0 with customized 2-class head</li>
-                <li><strong>TTA Transforms:</strong> Original, Horizontal Flip, Vertical Flip, 90&deg; Rotation</li>
-                <li><strong>Inference Ensemble:</strong> Probability vector averaging: <em>P = &Sigma; P_i / 4</em></li>
-                <li><strong>Decision Rule:</strong> Threshold &tau; = 0.50 on averaged probability</li>
-            </ul>
-        </div>""", unsafe_allow_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # Model Workflow & Result
+    st.markdown('<div class="section-header">TriFuse-SV Model Workflow</div>', unsafe_allow_html=True)
+    st.markdown("""<div class="info-box">
+        <strong>Pipeline:</strong>
+        Dermoscopic Image &rarr; Preprocessing &rarr; Three CNN Feature Extractors &rarr;
+        Feature Concatenation (3840 dimensions) &rarr; StandardScaler &rarr; PCA (256 dimensions) &rarr;
+        Random Forest + XGBoost + Logistic Regression &rarr; Soft Voting &rarr;
+        <strong>Benign / Malignant</strong>
+    </div>""", unsafe_allow_html=True)
+
+    st.markdown("""<div class="metric-card" style="text-align:left; padding:22px 26px;">
+        <h3 style="margin-bottom:6px;">Reported Test-Set Performance</h3>
+        <p style="color:#0f2b46; font-size:1.05rem; margin:0;">
+            <strong>TriFuse-SV</strong> achieved <strong>92.40% accuracy</strong> on the reported <strong>1,000-image test set</strong>.
+        </p>
+    </div>""", unsafe_allow_html=True)
 
     st.markdown("<br><br>", unsafe_allow_html=True)
     col_btn = st.columns([1, 1, 1])
@@ -481,34 +475,13 @@ elif page == "🔍 Detection":
 
     with col_opt:
         st.markdown("#### 2. Model Configuration")
-        config_choice = st.radio(
-            "Select inference architecture:",
-            [
-                "TriFuse-SV Feature Fusion Ensemble",
-                "EfficientNetB0 with Test-Time Augmentation",
-            ],
-            key="config_radio_choice",
-            help="Choose the model pipeline to evaluate the dermoscopic image."
-        )
-
-        st.markdown("<br>", unsafe_allow_html=True)
-
-        if config_choice == "TriFuse-SV Feature Fusion Ensemble":
-            st.markdown("""<div style="background:#f1f5f9; padding:16px; border-radius:10px; font-size:0.86rem; color:#334155; line-height:1.7;">
-                <strong>TriFuse-SV Architecture Specifications:</strong><br>
-                &bull; <strong>Backbones:</strong> EfficientNetB0 (1,280-d) + ResNet50 (2,048-d) + VGG16 (25,088-d)<br>
-                &bull; <strong>Feature Fusion:</strong> 28,416-d concatenated vector<br>
-                &bull; <strong>Preprocessing & Reduction:</strong> StandardScaler &rarr; PCA (256 components)<br>
-                &bull; <strong>Ensemble:</strong> Equal-weight soft voting (Random Forest + XGBoost + Logistic Regression)
-            </div>""", unsafe_allow_html=True)
-        else:
-            st.markdown("""<div style="background:#f1f5f9; padding:16px; border-radius:10px; font-size:0.86rem; color:#334155; line-height:1.7;">
-                <strong>EfficientNetB0 + TTA Specifications:</strong><br>
-                &bull; <strong>Model:</strong> Fine-tuned EfficientNetB0 with 2-class head<br>
-                &bull; <strong>TTA Transformations:</strong> Original, Horizontal Flip, Vertical Flip, 90&deg; Rotation<br>
-                &bull; <strong>Averaging:</strong> Softmax probability averaging across 4 views<br>
-                &bull; <strong>Threshold:</strong> &tau; = 0.50 on malignant probability
-            </div>""", unsafe_allow_html=True)
+        config_choice = "TriFuse-SV Feature Fusion Ensemble"
+        st.markdown("""<div style="background:#f1f5f9; padding:16px; border-radius:10px; font-size:0.86rem; color:#334155; line-height:1.7;">
+            <strong>Selected Model:</strong> TriFuse-SV Feature Fusion Ensemble<br>
+            &bull; <strong>Backbones:</strong> EfficientNetB0 (1,280-d) + ResNet50 (2,048-d) + VGG16 (512-d)<br>
+            &bull; <strong>Preprocessing & Reduction:</strong> StandardScaler &rarr; PCA (256 components)<br>
+            &bull; <strong>Ensemble:</strong> Equal-weight soft voting (Random Forest + XGBoost + Logistic Regression)
+        </div>""", unsafe_allow_html=True)
 
         st.markdown("<br>", unsafe_allow_html=True)
 
